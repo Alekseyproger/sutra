@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SutraFlow — Тесты</title>
+    <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-content">
+        <a class="nav-logo" href="index.html">SutraFlow</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="dictionary.html">Словарь</a></li>
+            <li><a href="tests.html" class="active">Тесты</a></li>
+            <li><a href="constructor.html">Конструктор</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="page-container">
+    <header class="page-header">
+        <div class="page-badge">Тесты 🧪</div>
+        <h1 class="page-title">Проверь знания</h1>
+        <p class="page-subtitle">
+            Быстрые квизы по словам и сутрам. Выбирай режим и проходи тестирование.
+        </p>
+
+        <div class="tests-toolbar">
+            <div class="chip-row">
+                <button class="chip-btn active" type="button" data-mode="quiz">Квиз</button>
+                <button class="chip-btn" type="button" data-mode="sutra">Сутра</button>
+                <button class="chip-btn" type="button" data-mode="mixed">Смешанный</button>
+            </div>
+
+            <div class="chip-row">
+                <button class="chip-btn active" type="button" data-chapter="all">Все главы</button>
+                <button class="chip-btn" type="button" data-chapter="1">Глава 1</button>
+                <button class="chip-btn" type="button" data-chapter="2">Глава 2</button>
+                <button class="chip-btn" type="button" data-chapter="3">Глава 3</button>
+                <button class="chip-btn" type="button" data-chapter="4">Глава 4</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="tests-layout">
+        <aside class="tests-sidebar card">
+            <div class="sidebar-title">Настройки</div>
+
+            <div class="form-row">
+                <label class="form-label" for="lang-mode">Язык вопроса</label>
+                <select id="lang-mode" class="form-select">
+                    <option value="ru" selected>Русский</option>
+                    <option value="en">English</option>
+                    <option value="orig">Bengali</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label" for="count-mode">Количество вопросов</label>
+                <select id="count-mode" class="form-select">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Порядок</label>
+                <div class="toggle-row">
+                    <label class="toggle">
+                        <input type="checkbox" id="shuffle-mode" checked />
+                        <span class="toggle-ui"></span>
+                        <span class="toggle-text">Случайно</span>
+                    </label>
+                </div>
+            </div>
+
+            <button class="check-btn" id="start-test-btn" type="button">
+                Начать тест
+            </button>
+
+            <div class="tests-mini">
+                <div class="mini-row">
+                    <span class="mini-label">Прогресс</span>
+                    <span class="mini-value" id="progress-text">0/0</span>
+                </div>
+                <div class="mini-row">
+                    <span class="mini-label">Счёт</span>
+                    <span class="mini-value" id="score-text">0</span>
+                </div>
+            </div>
+        </aside>
+
+        <section class="tests-main">
+            <div class="card test-card">
+                <div class="test-top">
+                    <div class="test-type" id="test-type">Квиз</div>
+                    <div class="test-step" id="test-step">Вопрос 1</div>
+                </div>
+
+                <div class="test-question" id="test-question">
+                    Нажми «Начать тест»
+                </div>
+
+                <div class="test-hint" id="test-hint">
+                    Здесь будет подсказка/контекст (если нужен).
+                </div>
+
+                <div class="answers-grid" id="answers-grid">
+                    <button class="answer-btn" type="button">Вариант 1</button>
+                    <button class="answer-btn" type="button">Вариант 2</button>
+                    <button class="answer-btn" type="button">Вариант 3</button>
+                    <button class="answer-btn" type="button">Вариант 4</button>
+                </div>
+
+                <div class="test-footer">
+                    <div class="status-message" id="status-message"></div>
+
+                    <div class="footer-actions">
+                        <button class="ghost-btn" id="skip-btn" type="button">Пропустить</button>
+                        <button class="check-btn" id="next-btn" type="button">Далее</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card results-card" id="results-card" style="display:none;">
+                <div class="results-title">Результаты</div>
+
+                <div class="results-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="res-correct">0</div>
+                        <div class="stat-label">Правильно</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="res-wrong">0</div>
+                        <div class="stat-label">Ошибки</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="res-percent">0%</div>
+                        <div class="stat-label">Точность</div>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="ghost-btn" id="restart-btn" type="button">Пройти снова</button>
+                    <a class="check-btn" href="dictionary.html">Открыть словарь</a>
+                </div>
+
+                <div class="results-list" id="results-list">
+                    <!-- список вопросов/ошибок (потом JS) -->
+                </div>
+            </div>
+        </section>
+    </section>
+</main>
+
+<script src="script.js"></script>
+<script src="tests_work.js"></script>
+</body>
+</html>

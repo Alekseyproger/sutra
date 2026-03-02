@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SutraFlow — Конструктор</title>
+    <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-content">
+        <a class="nav-logo" href="index.html">SutraFlow</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="dictionary.html">Словарь</a></li>
+            <li><a href="tests.html">Тесты</a></li>
+            <li><a href="constructor.html" class="active">Конструктор</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="page-container">
+    <header class="page-header">
+        <div class="page-badge">Конструктор 🧩</div>
+        <h1 class="page-title">Собери сутру</h1>
+        <p class="page-subtitle">
+            Polyglot-style тренажёр: выбирай главу и режим, собирай сутру из слов и проверяй себя.
+        </p>
+
+        <div class="constructor-toolbar">
+            <div class="chip-row">
+                <button class="chip-btn active" type="button" data-mode="orig_to_ru">Original → RU</button>
+                <button class="chip-btn" type="button" data-mode="ru_to_orig">RU → Original</button>
+                <button class="chip-btn" type="button" data-mode="mixed">Смешанный</button>
+            </div>
+
+            <div class="chip-row">
+                <button class="chip-btn active" type="button" data-chapter="all">Все главы</button>
+                <button class="chip-btn" type="button" data-chapter="1">Глава 1</button>
+                <button class="chip-btn" type="button" data-chapter="2">Глава 2</button>
+                <button class="chip-btn" type="button" data-chapter="3">Глава 3</button>
+                <button class="chip-btn" type="button" data-chapter="4">Глава 4</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="constructor-layout">
+        <aside class="constructor-sidebar card">
+            <div class="sidebar-title">Настройки</div>
+
+            <div class="form-row">
+                <label class="form-label" for="constructor-count">Сколько сутр подряд</label>
+                <select id="constructor-count" class="form-select">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label" for="constructor-level">Сложность</label>
+                <select id="constructor-level" class="form-select">
+                    <option value="easy" selected>Легко (меньше лишних слов)</option>
+                    <option value="medium">Средне</option>
+                    <option value="hard">Сложно (больше лишних слов)</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Порядок</label>
+                <div class="toggle-row">
+                    <label class="toggle">
+                        <input type="checkbox" id="constructor-shuffle" checked />
+                        <span class="toggle-ui"></span>
+                        <span class="toggle-text">Случайно</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Озвучка</label>
+                <div class="toggle-row">
+                    <label class="toggle">
+                        <input type="checkbox" id="constructor-tts-word" checked />
+                        <span class="toggle-ui"></span>
+                        <span class="toggle-text">Слово при выборе</span>
+                    </label>
+                </div>
+                <div class="toggle-row" style="margin-top:10px;">
+                    <label class="toggle">
+                        <input type="checkbox" id="constructor-tts-sutra" checked />
+                        <span class="toggle-ui"></span>
+                        <span class="toggle-text">Сутра после проверки</span>
+                    </label>
+                </div>
+            </div>
+
+            <button class="check-btn" id="constructor-start" type="button">
+                Начать
+            </button>
+
+            <div class="tests-mini">
+                <div class="mini-row">
+                    <span class="mini-label">Прогресс</span>
+                    <span class="mini-value" id="constructor-progress">0/0</span>
+                </div>
+                <div class="mini-row">
+                    <span class="mini-label">Счёт</span>
+                    <span class="mini-value" id="constructor-score">0</span>
+                </div>
+            </div>
+        </aside>
+
+        <section class="constructor-main">
+            <div class="card constructor-card">
+                <div class="constructor-top">
+                    <div class="constructor-meta">
+                        <div class="test-type" id="constructor-label">Конструктор</div>
+                        <div class="test-step" id="constructor-step">Сутра 1</div>
+                    </div>
+
+                    <div class="constructor-actions-top">
+                        <button class="ghost-btn" id="constructor-skip" type="button">Пропустить</button>
+                    </div>
+                </div>
+
+                <div class="constructor-prompt">
+                    <div class="prompt-label" id="constructor-prompt-label">Переведи и собери:</div>
+                    <div class="prompt-text" id="constructor-prompt-text">Нажми «Начать»</div>
+                    <div class="prompt-sub" id="constructor-prompt-sub"></div>
+                </div>
+
+                <div class="constructor-answer">
+                    <div class="answer-label">Твой ответ</div>
+                    <div class="display-box interactive" id="constructor-answer-zone">
+                        <span id="constructor-placeholder">Нажимай на слова ниже…</span>
+                    </div>
+
+                    <div class="answer-tools">
+                        <button class="ghost-btn" id="constructor-back" type="button">Назад</button>
+                        <button class="ghost-btn" id="constructor-clear" type="button">Очистить</button>
+                    </div>
+                </div>
+
+                <div class="constructor-pool">
+                    <div class="pool-label">Слова</div>
+                    <div class="word-grid" id="constructor-word-pool">
+                    </div>
+                </div>
+
+                <div class="constructor-footer">
+                    <div class="status-message" id="constructor-status"></div>
+                    <div class="footer-actions">
+                        <button class="ghost-btn" id="constructor-hint" type="button">Подсказка</button>
+                        <button class="check-btn" id="constructor-check" type="button">Проверить</button>
+                        <button class="check-btn" id="constructor-next" type="button">Далее</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card results-card" id="constructor-results" style="display:none;">
+                <div class="results-title">Итоги</div>
+
+                <div class="results-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="constructor-res-correct">0</div>
+                        <div class="stat-label">Правильно</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="constructor-res-wrong">0</div>
+                        <div class="stat-label">Ошибки</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="constructor-res-percent">0%</div>
+                        <div class="stat-label">Точность</div>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="ghost-btn" id="constructor-restart" type="button">Пройти снова</button>
+                    <a class="check-btn" href="dictionary.html">Открыть словарь</a>
+                </div>
+
+                <div class="results-list" id="constructor-results-list"></div>
+            </div>
+        </section>
+    </section>
+</main>
+
+<script src="script.js"></script>
+<script src="constructor.js"></script>
+</body>
+</html>

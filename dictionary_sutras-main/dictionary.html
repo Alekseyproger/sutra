@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SutraFlow — Словарь</title>
+    <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-content">
+        <a class="nav-logo" href="index.html">SutraFlow</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="dictionary.html" class="active">Словарь</a></li>
+            <li><a href="tests.html">Тесты</a></li>
+            <li><a href="constructor.html">Конструктор</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="page-container">
+    <header class="page-header">
+        <div class="page-badge">Словарь 📖</div>
+        <h1 class="page-title">Изучай слова</h1>
+        <p class="page-subtitle">
+            Нажимай на карточку, чтобы увидеть перевод. Можно искать по слову или значению.
+        </p>
+
+        <div class="search-row">
+            <div class="search-wrapper">
+                <span class="search-icon">🔎</span>
+                <input
+                        type="text"
+                        id="dict-search"
+                        placeholder="Поиск… (например: Shiva / Шива / unity)"
+                        oninput="filterDictionary()"
+                />
+            </div>
+
+            <div class="chip-row">
+                <button class="chip-btn active" type="button" onclick="setDictMode('all', this)">Все</button>
+                <button class="chip-btn" type="button" onclick="setDictMode('chapter1', this)">Глава 1</button>
+                <button class="chip-btn" type="button" onclick="setDictMode('chapter2', this)">Глава 2</button>
+                <button class="chip-btn" type="button" onclick="setDictMode('chapter3', this)">Глава 3</button>
+                <button class="chip-btn" type="button" onclick="setDictMode('chapter4', this)">Глава 4</button>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <div id="dictionary-grid" class="dictionary-grid">
+            <!-- Карточки грузятся из script.js -->
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
